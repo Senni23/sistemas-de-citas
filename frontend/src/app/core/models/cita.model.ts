@@ -17,4 +17,5 @@ export interface Cita {
   montoPagado?: number;
   metodoPago?: string;
   fechaPago?: string;
+  beneficioSeguro?: string | null;
 }

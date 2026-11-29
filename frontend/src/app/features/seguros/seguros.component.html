@@ -1,0 +1,39 @@
+<h3 class="mb-4 text-gradient">Pacientes con seguro</h3>
+
+<ng-container *ngIf="datos">
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <div class="stat-card" style="--accent: #e0212b;">
+        <i class="bi bi-shield-check stat-icon"></i>
+        <div class="stat-value">{{ datos.totalAfiliados }}</div>
+        <div class="stat-label">Pacientes con seguro vigente</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card" style="--accent: #34d399;">
+        <i class="bi bi-cash-coin stat-icon"></i>
+        <div class="stat-value">S/ {{ datos.cobradoEsteMes }}</div>
+        <div class="stat-label">Cobrado por seguros este mes</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card" style="--accent: #a855f7;">
+        <i class="bi bi-piggy-bank stat-icon"></i>
+        <div class="stat-value">S/ {{ datos.cobradoTotal }}</div>
+        <div class="stat-label">Cobrado por seguros en total</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <p class="text-secondary mb-0" *ngIf="datos.afiliados.length === 0">Todavia ningun paciente tiene el seguro.</p>
+      <table class="table mb-0" *ngIf="datos.afiliados.length > 0">
+        <thead><tr><th>Paciente</th><th>DNI</th><th>Desde</th><th>Hasta</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let a of datos.afiliados"><td>{{ a.nombre }}</td><td>{{ a.dni }}</td><td>{{ a.desde }}</td><td>{{ a.hasta }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>

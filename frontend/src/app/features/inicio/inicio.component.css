@@ -83,24 +83,62 @@
   max-width: 46ch;
 }
 
-/* "Fotos" ilustradas (no hay fotos reales, se usan iconos a proposito) */
-.inicio-photo-placeholder {
-  background: linear-gradient(135deg, var(--brand-soft), #ffffff);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand);
+/* Fotos de la clinica */
+.inicio-foto {
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--border);
 }
-.inicio-hero-photo {
-  font-size: 5rem;
-}
-.inicio-photo-chica {
+.inicio-foto-fachada {
   aspect-ratio: 16 / 10;
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
+  box-shadow: 0 18px 40px rgba(20, 20, 30, 0.14);
+}
+.inicio-foto-sala {
+  aspect-ratio: 16 / 10;
+}
+.inicio-foto-area {
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+}
+
+/* Seguro mensual */
+.inicio-seguro {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 2rem;
+  align-items: center;
+  background: #ffffff;
+  border: 2px solid var(--brand);
+  border-radius: 18px;
+  padding: 2rem;
+}
+.inicio-seguro-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.inicio-seguro-lista li {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  font-weight: 500;
+}
+.inicio-seguro-lista i {
+  color: var(--brand);
+}
+.inicio-seguro-precio {
+  text-align: center;
+}
+.inicio-seguro-monto {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  line-height: 1;
 }
 
 /* Secciones */
@@ -232,7 +270,8 @@
 
 @media (max-width: 860px) {
   .inicio-hero-grid,
-  .inicio-historia-grid {
+  .inicio-historia-grid,
+  .inicio-seguro {
     grid-template-columns: 1fr;
   }
   .inicio-titulo {

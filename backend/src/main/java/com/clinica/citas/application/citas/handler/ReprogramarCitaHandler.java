@@ -13,6 +13,7 @@ import com.clinica.citas.domain.medicos.MedicoId;
 import com.clinica.citas.domain.medicos.MedicoRepository;
 import com.clinica.citas.domain.pacientes.PacienteId;
 import com.clinica.citas.domain.pacientes.PacienteRepository;
+import com.clinica.citas.domain.seguro.CoberturaSeguro;
 import com.clinica.citas.domain.shared.RecursoNoEncontradoException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,14 +27,17 @@ public class ReprogramarCitaHandler implements CommandHandler<CitaCommands.Repro
     private final MedicoRepository medicos;
     private final DisponibilidadMedico disponibilidad;
     private final CitaViewFactory vistas;
+    private final CoberturaSeguro cobertura;
 
     public ReprogramarCitaHandler(CitaRepository citas, PacienteRepository pacientes, MedicoRepository medicos,
-                                  DisponibilidadMedico disponibilidad, CitaViewFactory vistas) {
+                                  DisponibilidadMedico disponibilidad, CitaViewFactory vistas,
+                                  CoberturaSeguro cobertura) {
         this.citas = citas;
         this.pacientes = pacientes;
         this.medicos = medicos;
         this.disponibilidad = disponibilidad;
         this.vistas = vistas;
+        this.cobertura = cobertura;
     }
 
     @Override
@@ -50,6 +54,7 @@ public class ReprogramarCitaHandler implements CommandHandler<CitaCommands.Repro
         RecursoNoEncontradoException.requerir(medicos.buscarPorId(medicoId), "Medico no encontrado: " + c.medicoId());
 
         cita.reprogramar(pacienteId, medicoId, horario, c.motivo());
+        cobertura.exigirDisponible(cita, horario.fecha());
         return vistas.construir(citas.guardar(cita));
     }
 }

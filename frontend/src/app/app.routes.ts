@@ -1,5 +1,8 @@
 import { Routes } from '@angular/router';
-import { adminGuard, medicoGuard, pacienteGuard } from './core/guards/auth.guard';
+import { adminGuard, medicoGuard, pacienteGuard, soloAdminGuard } from './core/guards/auth.guard';
+import { MiSeguroComponent } from './features/mi-seguro/mi-seguro.component';
+import { SegurosComponent } from './features/seguros/seguros.component';
+import { GananciasComponent } from './features/ganancias/ganancias.component';
 import { InicioComponent } from './features/inicio/inicio.component';
 import { LoginComponent } from './features/login/login.component';
 import { RegistroComponent } from './features/registro/registro.component';
@@ -28,6 +31,8 @@ export const routes: Routes = [
   { path: 'especialidades', component: EspecialidadesComponent, canActivate: [adminGuard] },
   { path: 'citas', component: CitasComponent, canActivate: [adminGuard] },
   { path: 'farmacia', component: FarmaciaComponent, canActivate: [adminGuard] },
+  { path: 'seguros', component: SegurosComponent, canActivate: [adminGuard] },
+  { path: 'ganancias', component: GananciasComponent, canActivate: [soloAdminGuard] },
 
   // Portal del medico
   { path: 'mi-agenda', component: MiAgendaComponent, canActivate: [medicoGuard] },
@@ -35,6 +40,7 @@ export const routes: Routes = [
   // Portal del paciente
   { path: 'agendar', component: AgendarComponent, canActivate: [pacienteGuard] },
   { path: 'mis-citas', component: MisCitasComponent, canActivate: [pacienteGuard] },
+  { path: 'mi-seguro', component: MiSeguroComponent, canActivate: [pacienteGuard] },
 
   { path: '', component: InicioComponent },
   { path: '**', redirectTo: '' },

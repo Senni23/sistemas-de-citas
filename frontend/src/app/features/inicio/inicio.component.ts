@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
 interface Testimonio {
@@ -12,7 +12,8 @@ interface Testimonio {
 interface Instalacion {
   nombre: string;
   descripcion: string;
-  icono: string;
+  foto: string;
+  encuadre?: string;
 }
 
 interface EspecialidadResumen {
@@ -46,13 +47,18 @@ export class InicioComponent implements OnInit {
     },
   ];
 
+  salasDeEspera = [
+    { nombre: 'Sala de espera de la entrada', foto: 'assets/clinica/sala-espera-1.jpg' },
+    { nombre: 'Sala de espera principal', foto: 'assets/clinica/sala-espera-2.jpg' },
+  ];
+
   instalaciones: Instalacion[] = [
-    { nombre: 'Sala de Rayos X', descripcion: 'Equipo de imagenologia para diagnosticos precisos', icono: 'bi-file-medical' },
-    { nombre: 'Laboratorio Clinico', descripcion: 'Analisis de sangre, orina y heces con resultados rapidos', icono: 'bi-eyedropper' },
-    { nombre: 'Consultorios especializados', descripcion: 'Espacios equipados para cada especialidad medica', icono: 'bi-hospital' },
-    { nombre: 'Area de Enfermeria y Vacunacion', descripcion: 'Inyectables, curaciones y controles rutinarios', icono: 'bi-bandaid' },
-    { nombre: 'Sala de espera', descripcion: 'Ambientes comodos pensados para tu tranquilidad', icono: 'bi-people' },
-    { nombre: 'Recepcion y admision', descripcion: 'Registro rapido para que tu cita empiece a tiempo', icono: 'bi-building' },
+    { nombre: 'Laboratorio Clinico', descripcion: 'Analisis de sangre, orina y heces', foto: 'assets/clinica/laboratorio.jpg', encuadre: 'center 30%' },
+    { nombre: 'Toma de muestras', descripcion: 'Extraccion de sangre por personal de la clinica', foto: 'assets/clinica/toma-de-muestras.jpg' },
+    { nombre: 'Sala de Rayos X', descripcion: 'Equipo para tomar radiografias', foto: 'assets/clinica/rayos-x.jpg' },
+    { nombre: 'Imagenologia', descripcion: 'Revision digital de las radiografias', foto: 'assets/clinica/imagenologia.jpg' },
+    { nombre: 'Ecografia', descripcion: 'Consultorio con equipo de ecografia', foto: 'assets/clinica/ecografia.jpg' },
+    { nombre: 'Sala de observacion', descripcion: 'Camas para observacion y atencion', foto: 'assets/clinica/observacion.jpg' },
   ];
 
   especialidades: EspecialidadResumen[] = [
@@ -67,9 +73,21 @@ export class InicioComponent implements OnInit {
     { nombre: 'Rayos X', icono: 'bi-file-medical' },
   ];
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
+
+  /** Baja hasta una seccion de la misma pagina (un enlace "#..." normal volveria a cargar la ruta raiz). */
+  irA(evento: Event, seccion: string): void {
+    evento.preventDefault();
+    document.getElementById(seccion)?.scrollIntoView({ behavior: 'smooth' });
+  }
 
   ngOnInit(): void {
+    // El correo de recuperacion enlaza a "/?restablecer=TOKEN": la raiz siempre existe en el hosting.
+    const token = this.route.snapshot.queryParamMap.get('restablecer');
+    if (token) {
+      this.router.navigate(['/restablecer-password'], { queryParams: { token }, replaceUrl: true });
+      return;
+    }
     if (this.authService.estaAutenticado()) {
       this.router.navigate([this.authService.rutaInicioSegunRol()]);
     }

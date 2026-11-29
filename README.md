@@ -47,6 +47,10 @@ la agenda de otro medico, y ninguno de los dos puede entrar al panel de administ
 5. Dashboard con resumen general (solo personal de la clinica)
 6. Portal del paciente: registro y asistente para agendar citas
 7. Portal del medico: agenda propia agrupada por fecha
+8. Seguro mensual (S/ 100, pago simulado): cada mes incluye una consulta de medicina general y un hemograma;
+   el personal ve cuantos pacientes lo tienen
+9. Ganancias del equipo de desarrollo (solo ADMIN): venta US$ 2000, US$ 100 al mes, 5 % por cita pagada y
+   10 % por pago de seguro
 
 ## Arquitectura del backend (Domain-Driven Design)
 
@@ -152,6 +156,17 @@ app.jwt.secret=cualquier-texto-largo-y-aleatorio-de-al-menos-32-caracteres
 ```
 
 En otros entornos (CI, servidor), define en su lugar las variables `DB_PASSWORD` y `JWT_SECRET`.
+
+### Correo de recuperacion de contrasena
+
+| Variable | Para que sirve |
+|---|---|
+| `APP_FRONTEND_URL` | Direccion publica del frontend, usada en el enlace del correo |
+| `MAIL_USERNAME`, `MAIL_APP_PASSWORD` | Envio por SMTP con Gmail (en local o en servidores que permiten SMTP) |
+| `BREVO_API_KEY`, `MAIL_FROM` | Envio por la API de Brevo. Si `BREVO_API_KEY` tiene valor, se usa en lugar de SMTP |
+
+El plan gratuito de Render bloquea los puertos SMTP (25, 465 y 587): ahi hay que usar Brevo o un plan de pago.
+Si un envio falla, el servidor lo registra como `NO se pudo enviar el correo de recuperacion`.
 
 ## Como ejecutar con Docker
 

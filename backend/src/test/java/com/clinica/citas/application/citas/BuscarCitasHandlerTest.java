@@ -51,7 +51,7 @@ class BuscarCitasHandlerTest {
 
     private CitaView vista() {
         return new CitaView(9L, null, null, null, LocalDate.of(2026, 12, 15), LocalTime.of(10, 0), "Control",
-                EstadoCita.PENDIENTE, false, null, null, null);
+                EstadoCita.PENDIENTE, false, null, null, null, null);
     }
 
     @Test

@@ -3,6 +3,7 @@ package com.clinica.citas.domain.citas;
 import com.clinica.citas.domain.catalogo.ServicioId;
 import com.clinica.citas.domain.medicos.MedicoId;
 import com.clinica.citas.domain.pacientes.PacienteId;
+import com.clinica.citas.domain.seguro.Beneficio;
 import com.clinica.citas.domain.shared.Dinero;
 import com.clinica.citas.domain.shared.DomainException;
 
@@ -16,6 +17,7 @@ import java.time.LocalDateTime;
 public final class Cita {
 
     private static final int MAXIMO_MOTIVO = 255;
+    private static final String PAGO_CON_SEGURO = "SEGURO_MEDICENTER";
 
     private final CitaId id;
     private PacienteId pacienteId;
@@ -26,6 +28,7 @@ public final class Cita {
     private EstadoCita estado;
     private Dinero monto;
     private PagoCita pago;
+    private Beneficio beneficio;
 
     private Cita(CitaId id, PacienteId pacienteId, MedicoId medicoId, ServicioId servicioId, HorarioCita horario,
                  String motivo, EstadoCita estado, Dinero monto, PagoCita pago) {
@@ -54,8 +57,34 @@ public final class Cita {
         return new Cita(id, pacienteId, medicoId, servicioId, horario, motivo, estado, monto, pago);
     }
 
+    /** Igual que el otro {@code reconstruir}, para una cita que ademas esta cubierta por el seguro. */
+    public static Cita reconstruir(CitaId id, PacienteId pacienteId, MedicoId medicoId, ServicioId servicioId,
+                                   HorarioCita horario, String motivo, EstadoCita estado, Dinero monto, PagoCita pago,
+                                   Beneficio beneficio) {
+        Cita cita = reconstruir(id, pacienteId, medicoId, servicioId, horario, motivo, estado, monto, pago);
+        cita.beneficio = beneficio;
+        return cita;
+    }
+
+    /** El seguro cubre la cita: no se cobra nada, queda pagada y CONFIRMADA. */
+    public void cubrirConSeguro(Beneficio nuevoBeneficio, LocalDateTime ahora) {
+        if (nuevoBeneficio == null) {
+            throw new DomainException("Indica el beneficio del seguro");
+        }
+        if (estaPagada()) {
+            throw new DomainException("La cita ya esta pagada");
+        }
+        this.beneficio = nuevoBeneficio;
+        this.monto = Dinero.de("0");
+        this.pago = new PagoCita(PAGO_CON_SEGURO, ahora);
+        this.estado = EstadoCita.CONFIRMADA;
+    }
+
     public void reprogramar(PacienteId nuevoPaciente, MedicoId nuevoMedico, HorarioCita nuevoHorario, String nuevoMotivo) {
         exigirParticipantes(nuevoPaciente, nuevoMedico, nuevoHorario);
+        if (beneficio != null && !nuevoPaciente.equals(pacienteId)) {
+            throw new DomainException("La cita esta cubierta por el seguro de su paciente: no se puede pasar a otro");
+        }
         this.pacienteId = nuevoPaciente;
         this.medicoId = nuevoMedico;
         this.horario = nuevoHorario;
@@ -71,6 +100,9 @@ public final class Cita {
 
     /** Registra el pago (simulado): la cita queda pagada y CONFIRMADA. */
     public void pagar(String metodoPago, LocalDateTime ahora, Dinero precioDelServicio) {
+        if (beneficio != null) {
+            throw new DomainException("Esta cita esta cubierta por el seguro: no necesita pago");
+        }
         this.pago = new PagoCita(metodoPago, ahora);
         if (precioDelServicio != null) {
             this.monto = precioDelServicio;
@@ -133,5 +165,10 @@ public final class Cita {
 
     public PagoCita pago() {
         return pago;
+    }
+
+    /** El beneficio del seguro que cubre la cita; null si la paga el paciente. */
+    public Beneficio beneficio() {
+        return beneficio;
     }
 }

@@ -50,6 +50,7 @@ export class MisCitasComponent implements OnInit {
       cita.pagado = actualizada.pagado;
       cita.estado = actualizada.estado;
       cita.montoPagado = actualizada.montoPagado;
+      cita.beneficioSeguro = actualizada.beneficioSeguro;
     });
   }
 

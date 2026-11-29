@@ -1,6 +1,7 @@
 package com.clinica.citas.infrastructure.persistence.entity;
 
 import com.clinica.citas.domain.citas.EstadoCita;
+import com.clinica.citas.domain.seguro.Beneficio;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -68,7 +69,20 @@ public class CitaJpaEntity {
     @Column(name = "fecha_pago")
     private LocalDateTime fechaPago;
 
+    // Beneficio del seguro que cubre la cita; vacio si la paga el paciente.
+    @Enumerated(EnumType.STRING)
+    @Column(name = "beneficio_seguro", length = 40)
+    private Beneficio beneficioSeguro;
+
     public CitaJpaEntity() {
+    }
+
+    public Beneficio getBeneficioSeguro() {
+        return beneficioSeguro;
+    }
+
+    public void setBeneficioSeguro(Beneficio beneficioSeguro) {
+        this.beneficioSeguro = beneficioSeguro;
     }
 
     public Long getId() {

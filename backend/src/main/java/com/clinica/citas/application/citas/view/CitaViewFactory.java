@@ -70,6 +70,7 @@ public class CitaViewFactory {
                 c.estaPagada(),
                 c.monto() != null ? c.monto().valor() : null,
                 c.pago() != null ? c.pago().metodo() : null,
-                c.pago() != null ? c.pago().fecha() : null)).toList();
+                c.pago() != null ? c.pago().fecha() : null,
+                c.beneficio() != null ? c.beneficio().name() : null)).toList();
     }
 }

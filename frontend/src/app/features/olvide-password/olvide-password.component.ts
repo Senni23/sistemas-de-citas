@@ -28,7 +28,7 @@ export class OlvidePasswordComponent {
     }
 
     this.cargando = true;
-    this.authService.olvidePassword(this.email).subscribe({
+    this.authService.olvidePassword(this.email.trim()).subscribe({
       next: (res) => {
         this.cargando = false;
         this.mensaje = res.mensaje;

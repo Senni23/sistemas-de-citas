@@ -5,6 +5,7 @@
     <div class="inicio-container inicio-header-inner">
       <span class="inicio-logo"><img src="assets/logo-medicenter.jpg" alt="MEDICENTER">MEDICENTER</span>
       <nav class="d-flex align-items-center gap-2">
+        <a href="#seguro" class="btn btn-link btn-sm" (click)="irA($event, 'seguro')">Seguro</a>
         <a routerLink="/login" class="btn btn-secondary btn-sm">Iniciar sesion</a>
         <a routerLink="/registro" class="btn btn-primary btn-sm">Soy paciente nuevo</a>
       </nav>
@@ -23,13 +24,11 @@
         </p>
         <div class="d-flex gap-2 flex-wrap">
           <a routerLink="/registro" class="btn btn-primary btn-lg"><i class="bi bi-calendar2-plus me-2"></i>Agendar mi primera cita</a>
-          <a href="#instalaciones" class="btn btn-secondary btn-lg">Conoce la clinica</a>
+          <a href="#instalaciones" class="btn btn-secondary btn-lg" (click)="irA($event, 'instalaciones')">Conoce la clinica</a>
         </div>
       </div>
       <div class="inicio-hero-visual">
-        <div class="inicio-photo-placeholder inicio-hero-photo">
-          <i class="bi bi-hospital"></i>
-        </div>
+        <img class="inicio-foto inicio-foto-fachada" src="assets/clinica/fachada.jpg" alt="Fachada de MEDICENTER">
       </div>
     </div>
   </section>
@@ -37,9 +36,7 @@
   <!-- Nuestra historia -->
   <section class="inicio-seccion">
     <div class="inicio-container inicio-historia-grid">
-      <div class="inicio-photo-placeholder">
-        <i class="bi bi-building"></i>
-      </div>
+      <img class="inicio-foto" src="assets/clinica/recepcion.jpg" alt="Recepcion de MEDICENTER" loading="lazy">
       <div>
         <span class="inicio-eyebrow">Nuestra historia</span>
         <h2 class="inicio-titulo-seccion">Mas de una decada cuidando a la comunidad</h2>
@@ -73,25 +70,60 @@
     </div>
   </section>
 
-  <!-- Instalaciones y equipos -->
+  <!-- Salas de espera -->
   <section class="inicio-seccion" id="instalaciones">
     <div class="inicio-container">
       <div class="text-center mb-4">
-        <span class="inicio-eyebrow">Nuestras instalaciones</span>
-        <h2 class="inicio-titulo-seccion">Equipos y espacios pensados para ti</h2>
-        <p class="inicio-texto-centrado">
-          Estas imagenes son ilustrativas, pero reflejan cada area con la que cuenta la clinica.
-        </p>
+        <span class="inicio-eyebrow">Te recibimos</span>
+        <h2 class="inicio-titulo-seccion">Nuestras salas de espera</h2>
+        <p class="inicio-texto-centrado">Ambientes amplios y comodos para que esperes tu atencion con tranquilidad.</p>
       </div>
       <div class="row g-4">
-        <div class="col-md-4" *ngFor="let inst of instalaciones">
+        <div class="col-md-6" *ngFor="let sala of salasDeEspera">
+          <img class="inicio-foto inicio-foto-sala" [src]="sala.foto" [alt]="sala.nombre" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Areas de la clinica -->
+  <section class="inicio-seccion inicio-seccion-alterna">
+    <div class="inicio-container">
+      <div class="text-center mb-4">
+        <span class="inicio-eyebrow">Nuestras instalaciones</span>
+        <h2 class="inicio-titulo-seccion">Equipos y areas de la clinica</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" *ngFor="let inst of instalaciones">
           <div class="inicio-card-instalacion">
-            <div class="inicio-photo-placeholder inicio-photo-chica">
-              <i class="bi" [ngClass]="inst.icono"></i>
-            </div>
+            <img class="inicio-foto inicio-foto-area" [src]="inst.foto" [alt]="inst.nombre" loading="lazy"
+                 [style.object-position]="inst.encuadre || 'center'">
             <h3 class="inicio-card-titulo">{{ inst.nombre }}</h3>
             <p class="inicio-card-texto">{{ inst.descripcion }}</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seguro mensual -->
+  <section class="inicio-seccion" id="seguro">
+    <div class="inicio-container">
+      <div class="inicio-seguro">
+        <div>
+          <span class="inicio-eyebrow">Seguro mensual</span>
+          <h2 class="inicio-titulo-seccion">Cuida tu salud todo el mes</h2>
+          <ul class="inicio-seguro-lista">
+            <li><i class="bi bi-check-circle-fill"></i>1 consulta de Medicina General al mes</li>
+            <li><i class="bi bi-check-circle-fill"></i>1 analisis de sangre (hemograma) al mes</li>
+          </ul>
+          <p class="inicio-texto mb-0">Se paga mes a mes, sin contrato de permanencia.</p>
+        </div>
+        <div class="inicio-seguro-precio">
+          <div class="inicio-seguro-monto">S/ 100</div>
+          <div class="text-secondary mb-3">al mes</div>
+          <a routerLink="/registro" class="btn btn-primary w-100 mb-2">Quiero mi seguro</a>
+          <a routerLink="/login" class="btn btn-secondary w-100">Ya tengo cuenta</a>
         </div>
       </div>
     </div>

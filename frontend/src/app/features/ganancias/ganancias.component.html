@@ -1,0 +1,50 @@
+<h3 class="mb-1 text-gradient">Pagos al equipo de desarrollo</h3>
+<p class="text-secondary mb-4">Lo que la clinica paga por el sistema. Las comisiones salen de lo cobrado: el paciente no paga mas.</p>
+
+<ng-container *ngIf="datos">
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <div class="stat-card" style="--accent: #e0212b;">
+        <i class="bi bi-box-seam stat-icon"></i>
+        <div class="stat-value">US$ {{ datos.ventaUsd }}</div>
+        <div class="stat-label">Venta de la pagina (pago unico)</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="stat-card" style="--accent: #22d3ee;">
+        <i class="bi bi-cloud-check stat-icon"></i>
+        <div class="stat-value">US$ {{ datos.mantenimientoMensualUsd }}</div>
+        <div class="stat-label">Cada mes: mantener la pagina en linea y con actualizaciones</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6" *ngFor="let p of periodos">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="mb-3">Comisiones: {{ p.titulo }}</h5>
+          <table class="table mb-0">
+            <tbody>
+              <tr>
+                <td>{{ datos.porcentajeTransaccion }} % por transaccion
+                  <div class="text-secondary" style="font-size: 0.8rem;">Citas pagadas: {{ p.valores.transacciones }} · S/ {{ p.valores.cobradoCitas | number: '1.2-2' }}</div></td>
+                <td class="text-end fw-semibold">S/ {{ p.valores.comisionCitas | number: '1.2-2' }}</td>
+              </tr>
+              <tr>
+                <td>{{ datos.porcentajeSeguro }} % por seguro
+                  <div class="text-secondary" style="font-size: 0.8rem;">Pagos de seguro: {{ p.valores.pagosSeguro }} · S/ {{ p.valores.cobradoSeguros | number: '1.2-2' }}</div></td>
+                <td class="text-end fw-semibold">S/ {{ p.valores.comisionSeguros | number: '1.2-2' }}</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Total de comisiones</td>
+                <td class="text-end" style="font-weight: 700; color: var(--brand-dark);">S/ {{ p.valores.totalComisiones | number: '1.2-2' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="text-secondary mt-3" style="font-size: 0.82rem;">Los pagos de esta demostracion son simulados: no mueven dinero real.</p>
+</ng-container>

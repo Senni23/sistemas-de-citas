@@ -56,6 +56,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/dashboard/**").hasAnyRole("ADMIN", "RECEPCIONISTA")
                         .requestMatchers("/api/pacientes/**").hasAnyRole("ADMIN", "RECEPCIONISTA")
                         .requestMatchers("/api/farmacia/**").hasAnyRole("ADMIN", "RECEPCIONISTA")
+                        .requestMatchers("/api/finanzas/**").hasRole("ADMIN")
+                        .requestMatchers("/api/seguro/afiliados").hasAnyRole("ADMIN", "RECEPCIONISTA")
+                        .requestMatchers("/api/seguro/**").authenticated()
                         .requestMatchers("/api/citas/**").authenticated()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

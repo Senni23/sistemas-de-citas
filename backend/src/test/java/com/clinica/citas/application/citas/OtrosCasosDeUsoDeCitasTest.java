@@ -65,6 +65,8 @@ class OtrosCasosDeUsoDeCitasTest {
     private static final ServicioId SERVICIO = new ServicioId(3L);
 
     @Mock
+    private com.clinica.citas.domain.seguro.CoberturaSeguro cobertura;
+    @Mock
     private CitaRepository citas;
     @Mock
     private PacienteRepository pacientes;
@@ -97,7 +99,7 @@ class OtrosCasosDeUsoDeCitasTest {
         when(servicios.buscarPorId(SERVICIO)).thenReturn(Optional.of(Servicio.reconstruir(SERVICIO, "Consulta",
                 Dinero.de("80"), null, new EspecialidadId(1L))));
 
-        new PagarCitaHandler(citas, servicios, reloj, vistas).handle(new CitaCommands.Pagar(9L, "TARJETA_SIMULADA"));
+        new PagarCitaHandler(citas, servicios, reloj, vistas, cobertura).handle(new CitaCommands.Pagar(9L, "TARJETA_SIMULADA"));
 
         ArgumentCaptor<Cita> captor = ArgumentCaptor.forClass(Cita.class);
         verify(citas).guardar(captor.capture());
@@ -112,7 +114,7 @@ class OtrosCasosDeUsoDeCitasTest {
     @Test
     @DisplayName("Cambiar el estado de una cita lo persiste")
     void cambiarEstado_actualizaYGuarda() {
-        new CambiarEstadoCitaHandler(citas, vistas).handle(new CitaCommands.CambiarEstado(9L, EstadoCita.ATENDIDA));
+        new CambiarEstadoCitaHandler(citas, vistas, cobertura).handle(new CitaCommands.CambiarEstado(9L, EstadoCita.ATENDIDA));
 
         verify(citas).guardar(citaExistente);
         assertThat(citaExistente.estado()).isEqualTo(EstadoCita.ATENDIDA);
@@ -122,7 +124,7 @@ class OtrosCasosDeUsoDeCitasTest {
     @DisplayName("Reprogramar a otro horario libre actualiza la cita y excluye a la propia cita del cruce")
     void reprogramar_aHorarioLibre_actualiza() {
         when(citas.existeCitaActiva(any(), any(), any())).thenReturn(false);
-        ReprogramarCitaHandler handler = new ReprogramarCitaHandler(citas, pacientes, medicos, new DisponibilidadMedico(citas), vistas);
+        ReprogramarCitaHandler handler = new ReprogramarCitaHandler(citas, pacientes, medicos, new DisponibilidadMedico(citas), vistas, cobertura);
 
         handler.handle(new CitaCommands.Reprogramar(9L, 1L, 2L, LocalDate.of(2026, 12, 20), LocalTime.of(17, 0), "Nuevo motivo"));
 
@@ -135,7 +137,7 @@ class OtrosCasosDeUsoDeCitasTest {
     @DisplayName("Reprogramar a una hora ocupada por otra cita del medico es rechazado")
     void reprogramar_conCruce_lanzaHorarioOcupado() {
         when(citas.existeCitaActiva(any(), any(), any())).thenReturn(true);
-        ReprogramarCitaHandler handler = new ReprogramarCitaHandler(citas, pacientes, medicos, new DisponibilidadMedico(citas), vistas);
+        ReprogramarCitaHandler handler = new ReprogramarCitaHandler(citas, pacientes, medicos, new DisponibilidadMedico(citas), vistas, cobertura);
 
         assertThatThrownBy(() -> handler.handle(new CitaCommands.Reprogramar(9L, 1L, 2L, LocalDate.of(2026, 12, 20), LocalTime.of(17, 0), null)))
                 .isInstanceOf(HorarioOcupadoException.class);

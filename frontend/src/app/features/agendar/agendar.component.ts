@@ -37,6 +37,8 @@ function generarSlots(): string[] {
   return slots;
 }
 
+import { SeguroService } from '../../core/services/seguro.service';
+
 @Component({
   selector: 'app-agendar',
   standalone: true,
@@ -68,6 +70,8 @@ export class AgendarComponent implements OnInit {
   enviando = false;
   error = '';
   exito = false;
+  cubiertaPorSeguro = false;
+  montoCobrado = 0;
 
   constructor(
     private especialidadService: EspecialidadService,
@@ -75,6 +79,7 @@ export class AgendarComponent implements OnInit {
     private servicioService: ServicioService,
     private citaService: CitaService,
     private authService: AuthService,
+    private seguroService: SeguroService,
     private router: Router
   ) {}
 
@@ -137,6 +142,19 @@ export class AgendarComponent implements OnInit {
     }
     this.hora = slot;
     this.paso = 5;
+    this.revisarCobertura();
+  }
+
+  /** Pregunta si esta cita la cubre el seguro, para no pedir tarjeta cuando sale gratis. */
+  private revisarCobertura(): void {
+    this.cubiertaPorSeguro = false;
+    if (!this.servicioSeleccionado?.id) {
+      return;
+    }
+    this.seguroService.cobertura(this.servicioSeleccionado.id, this.fecha).subscribe({
+      next: (c) => (this.cubiertaPorSeguro = c.cubierta),
+      error: () => (this.cubiertaPorSeguro = false),
+    });
   }
 
   volver(): void {
@@ -152,7 +170,7 @@ export class AgendarComponent implements OnInit {
 
   confirmarPago(): void {
     this.error = '';
-    if (!this.pago.nombreTarjeta || !this.pago.numeroTarjeta || !this.pago.vencimiento || !this.pago.cvv) {
+    if (!this.cubiertaPorSeguro && (!this.pago.nombreTarjeta || !this.pago.numeroTarjeta || !this.pago.vencimiento || !this.pago.cvv)) {
       this.error = 'Completa los datos de la tarjeta (de prueba) para continuar';
       return;
     }
@@ -170,9 +188,19 @@ export class AgendarComponent implements OnInit {
     this.enviando = true;
     this.citaService.crear(cita).subscribe({
       next: (creada) => {
+        // La cubierta por el seguro ya llega pagada (S/ 0): no hay nada que cobrar.
+        if (creada.pagado) {
+          this.enviando = false;
+          this.cubiertaPorSeguro = !!creada.beneficioSeguro;
+          this.montoCobrado = creada.montoPagado ?? 0;
+          this.exito = true;
+          return;
+        }
         this.citaService.pagar(creada.id!, 'TARJETA_SIMULADA').subscribe({
-          next: () => {
+          next: (pagada) => {
             this.enviando = false;
+            this.cubiertaPorSeguro = !!pagada.beneficioSeguro;
+            this.montoCobrado = pagada.montoPagado ?? 0;
             this.exito = true;
           },
           error: (err) => {
@@ -202,5 +230,6 @@ export class AgendarComponent implements OnInit {
     this.motivo = '';
     this.pago = { nombreTarjeta: '', numeroTarjeta: '', vencimiento: '', cvv: '' };
     this.exito = false;
+    this.cubiertaPorSeguro = false;
   }
 }

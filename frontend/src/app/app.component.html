@@ -14,6 +14,8 @@
           <li class="nav-item"><a class="nav-link" routerLink="/especialidades" routerLinkActive="active"><i class="bi bi-clipboard2-pulse me-1"></i>Especialidades</a></li>
           <li class="nav-item"><a class="nav-link" routerLink="/citas" routerLinkActive="active"><i class="bi bi-calendar2-check me-1"></i>Citas</a></li>
           <li class="nav-item"><a class="nav-link" routerLink="/farmacia" routerLinkActive="active"><i class="bi bi-capsule me-1"></i>Farmacia</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/seguros" routerLinkActive="active"><i class="bi bi-shield-check me-1"></i>Seguros</a></li>
+          <li class="nav-item" *ngIf="auth.tieneRol('ADMIN')"><a class="nav-link" routerLink="/ganancias" routerLinkActive="active"><i class="bi bi-cash-coin me-1"></i>Ganancias</a></li>
         </ng-container>
 
         <!-- Medico -->
@@ -25,6 +27,7 @@
         <ng-container *ngIf="auth.tieneRol('PACIENTE')">
           <li class="nav-item"><a class="nav-link" routerLink="/mis-citas" routerLinkActive="active"><i class="bi bi-calendar2-check me-1"></i>Mis citas</a></li>
           <li class="nav-item"><a class="nav-link" routerLink="/agendar" routerLinkActive="active"><i class="bi bi-plus-circle me-1"></i>Agendar cita</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/mi-seguro" routerLinkActive="active"><i class="bi bi-shield-check me-1"></i>Mi seguro</a></li>
         </ng-container>
       </ul>
       <span class="navbar-text me-3"><i class="bi bi-person-circle me-1"></i>{{ auth.usuarioActual()?.nombre }}</span>

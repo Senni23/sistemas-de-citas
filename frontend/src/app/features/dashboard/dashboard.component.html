@@ -31,6 +31,16 @@
   </div>
 </div>
 
+<div class="row g-3 mt-1" *ngIf="pacientesConSeguro !== null">
+  <div class="col-md-3">
+    <a class="stat-card d-block text-decoration-none" style="--accent: #e0212b;" routerLink="/seguros">
+      <i class="bi bi-shield-check stat-icon"></i>
+      <div class="stat-value">{{ pacientesConSeguro }}</div>
+      <div class="stat-label">Pacientes con seguro</div>
+    </a>
+  </div>
+</div>
+
 <div class="row g-3 mt-1" *ngIf="resumen">
   <div class="col-md-6">
     <div class="card">

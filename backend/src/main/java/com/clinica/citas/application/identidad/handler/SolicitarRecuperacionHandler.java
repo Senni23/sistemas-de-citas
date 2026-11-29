@@ -36,7 +36,8 @@ public class SolicitarRecuperacionHandler implements CommandHandler<IdentidadCom
     @Override
     @Transactional
     public Void handle(IdentidadCommands.SolicitarRecuperacionPassword c) {
-        usuarios.buscarPorUsername(c.email()).ifPresent(usuario -> {
+        String correo = c.email() == null ? "" : c.email().trim();
+        usuarios.buscarPorUsername(correo).ifPresent(usuario -> {
             TokenRecuperacion token = usuario.solicitarRecuperacion(UUID.randomUUID().toString(), LocalDateTime.now(reloj));
             usuarios.guardar(usuario);
             try {

@@ -27,6 +27,9 @@ export const authGuard: CanActivateFn = guardConRoles([]);
 /** Solo personal de la clinica (panel de administracion). */
 export const adminGuard: CanActivateFn = guardConRoles(['ADMIN', 'RECEPCIONISTA']);
 
+/** Solo el administrador (pagos al equipo de desarrollo). */
+export const soloAdminGuard: CanActivateFn = guardConRoles(['ADMIN']);
+
 /** Solo medicos (su agenda). */
 export const medicoGuard: CanActivateFn = guardConRoles(['MEDICO']);
 

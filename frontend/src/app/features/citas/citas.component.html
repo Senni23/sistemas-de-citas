@@ -58,7 +58,8 @@
           <td>{{ c.fecha }}</td>
           <td>{{ c.hora }}</td>
           <td>
-            <span *ngIf="c.pagado" class="badge text-success">S/ {{ c.montoPagado }}</span>
+            <span *ngIf="c.pagado && !c.beneficioSeguro" class="badge text-success">S/ {{ c.montoPagado }}</span>
+            <span *ngIf="c.beneficioSeguro" class="badge text-info">Seguro</span>
             <span *ngIf="!c.pagado" class="text-secondary" style="font-size: 0.8rem;">Sin pagar</span>
           </td>
           <td>

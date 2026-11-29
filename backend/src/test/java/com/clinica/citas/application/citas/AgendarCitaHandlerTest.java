@@ -22,6 +22,7 @@ import com.clinica.citas.domain.pacientes.Dni;
 import com.clinica.citas.domain.pacientes.Paciente;
 import com.clinica.citas.domain.pacientes.PacienteId;
 import com.clinica.citas.domain.pacientes.PacienteRepository;
+import com.clinica.citas.domain.seguro.CoberturaSeguro;
 import com.clinica.citas.domain.shared.Dinero;
 import com.clinica.citas.domain.shared.NombrePersona;
 import com.clinica.citas.domain.shared.RecursoNoEncontradoException;
@@ -69,12 +70,15 @@ class AgendarCitaHandlerTest {
     private ServicioRepository servicios;
     @Mock
     private CitaViewFactory vistas;
+    @Mock
+    private CoberturaSeguro cobertura;
 
     private AgendarCitaHandler handler;
 
     @BeforeEach
     void preparar() {
-        handler = new AgendarCitaHandler(citas, pacientes, medicos, servicios, new DisponibilidadMedico(citas), vistas);
+        handler = new AgendarCitaHandler(citas, pacientes, medicos, servicios, new DisponibilidadMedico(citas), vistas,
+                cobertura, java.time.Clock.systemDefaultZone());
         when(pacientes.buscarPorId(PACIENTE)).thenReturn(Optional.of(Paciente.reconstruir(PACIENTE,
                 new NombrePersona("Ana", "Lopez"), Dni.reconstruir("11111111"), null, null, null, null)));
         when(medicos.buscarPorId(MEDICO)).thenReturn(Optional.of(Medico.reconstruir(MEDICO,

@@ -34,7 +34,8 @@ public class CitaMapper {
                 e.getMotivo(),
                 e.getEstado(),
                 Dinero.reconstruir(e.getMontoPagado()),
-                pago);
+                pago,
+                e.getBeneficioSeguro());
     }
 
     public CitaJpaEntity toEntity(Cita c) {
@@ -51,6 +52,7 @@ public class CitaMapper {
         e.setMontoPagado(c.monto() != null ? c.monto().valor() : null);
         e.setMetodoPago(c.pago() != null ? c.pago().metodo() : null);
         e.setFechaPago(c.pago() != null ? c.pago().fecha() : null);
+        e.setBeneficioSeguro(c.beneficio());
         return e;
     }
 }
